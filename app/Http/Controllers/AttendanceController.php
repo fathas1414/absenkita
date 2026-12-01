@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\AttendanceExport;
 use App\Models\Attendance;
 use App\Models\Event;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Maatwebsite\Excel\Facades\Excel;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class AttendanceController extends Controller
 {
@@ -45,5 +49,14 @@ class AttendanceController extends Controller
         return view('admin.attendances.index', compact('event', 'attendances'));
     }
 
-    // TODO (SAK): method export() untuk Laravel-Excel
+    // Admin mengunduh rekap presensi satu kegiatan dalam format Excel (SAK)
+    public function export(Event $event): BinaryFileResponse
+    {
+        $namaFile = 'rekap-presensi-'
+            . Str::slug($event->nama_kegiatan)
+            . '-' . $event->tanggal->format('Y-m-d')
+            . '.xlsx';
+
+        return Excel::download(new AttendanceExport($event), $namaFile);
+    }
 }
