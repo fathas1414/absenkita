@@ -66,7 +66,7 @@
         <div class="flex h-16 items-center justify-between border-b border-emerald-900 px-5">
             <a href="{{ route('admin.events.index') }}" class="flex items-center gap-2.5">
                 <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-sm font-extrabold text-white shadow-sm">
-                    AK
+                    <img src="{{ asset('images/logo-dashboard.jpg') }}" alt="Logo Absen Kita" class="h-full w-full rounded-[inherit] object-cover">
                 </span>
                 <div>
                     <p class="text-base font-bold leading-none tracking-tight text-white">Absen Kita</p>
@@ -132,8 +132,8 @@
         {{-- User Footer --}}
         <div class="border-t border-emerald-900 p-4">
             <div class="flex items-center gap-3 rounded-xl bg-emerald-900/60 p-3">
-                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-xs font-bold uppercase text-white">
-                    {{ strtoupper(substr(auth()->user()->name ?? 'AD', 0, 2)) }}
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-emerald-700">
+                    <img src="{{ asset('images/logo.jpg') }}" alt="Foto admin" class="h-full w-full object-cover">
                 </div>
                 <div class="min-w-0 flex-1">
                     <p class="truncate text-sm font-semibold text-white">{{ auth()->user()->name ?? 'Admin' }}</p>
