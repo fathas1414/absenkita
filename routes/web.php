@@ -33,6 +33,8 @@ Route::middleware('auth')->group(function () {
             ->name('events.toggle');
         Route::get('events/{event}/attendances', [AttendanceController::class, 'index'])
             ->name('events.attendances');
+        Route::get('events/{event}/export', [AttendanceController::class, 'export'])
+            ->name('events.export');
     });
 });
 
