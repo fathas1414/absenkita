@@ -1,21 +1,29 @@
-{{-- Halaman Manajemen Profil Personal (SAK): admin pakai layout admin, anggota pakai layout master --}}
-@extends(auth()->user()->isAdmin() ? 'layouts.admin' : 'layouts.master')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Profile') }}
+        </h2>
+    </x-slot>
 
-@section('title', 'Profil Saya')
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
+            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
+                <div class="max-w-xl">
+                    @include('profile.partials.update-profile-information-form')
+                </div>
+            </div>
 
-@section('content')
-    <div class="mb-6">
-        <h1 class="text-2xl font-bold tracking-tight text-stone-900">Profil Saya</h1>
-        <p class="mt-1 text-sm text-stone-500">Perbarui data diri dan kata sandi akunmu.</p>
-    </div>
+            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
+                <div class="max-w-xl">
+                    @include('profile.partials.update-password-form')
+                </div>
+            </div>
 
-    <div class="space-y-6">
-        <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
-            @include('profile.partials.update-profile-information-form')
+            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
+                <div class="max-w-xl">
+                    @include('profile.partials.delete-user-form')
+                </div>
+            </div>
         </div>
-
-        <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
-            @include('profile.partials.update-password-form')
-        </div>
     </div>
-@endsection
+</x-app-layout>
