@@ -16,9 +16,8 @@
         <div class="min-h-screen flex flex-col sm:justify-center items-center px-4 py-8 bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800">
 
             <a href="/" class="flex flex-col items-center">
-                <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-700 text-2xl font-bold text-white shadow-lg">
-                    AK
-                </div>
+                <img src="{{ asset('images/logo.jpg') }}" alt="Logo Absen Kita"
+                     class="h-16 w-16 rounded-2xl bg-white object-contain shadow-lg">
                 <span class="mt-3 text-2xl font-bold text-white">Absen Kita</span>
                 <span class="text-sm text-emerald-200">Sistem Informasi Absensi Organisasi</span>
             </a>

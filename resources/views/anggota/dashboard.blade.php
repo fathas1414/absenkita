@@ -4,7 +4,7 @@
 @section('content')
     <div class="mb-6">
         <h1 class="text-2xl font-bold tracking-tight text-stone-900">Halo, {{ \Illuminate\Support\Str::before(auth()->user()->name, ' ') }}</h1>
-        <p class="mt-1 text-sm text-stone-500">Kegiatan yang bisa kamu hadir. Tekan hadir saat absensi dibuka.</p>
+        <p class="mt-1 text-sm text-stone-500">Kegiatan yang bisa kamu hadiri. Tekan Hadir saat absensi dibuka.</p>
     </div>
 
     <div class="space-y-4">
@@ -15,12 +15,12 @@
             @endphp
 
             <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-                <div class="flex items-start justify-between gap-3>
+                <div class="flex items-start justify-between gap-3">
                     <h2 class="text-lg font-semibold leading-snug text-stone-900">{{ $event->nama_kegiatan }}</h2>
                     @if ($sudahHadir)
                         <span class="shrink-0 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800">Sudah hadir</span>
                     @elseif ($dibuka)
-                        <span class="shrink-0-rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">Absensi dibuka</span>
+                        <span class="shrink-0 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">Absensi dibuka</span>
                     @else
                         <span class="shrink-0 rounded-full bg-stone-100 px-2.5 py-1 text-xs font-semibold text-stone-600">Ditutup</span>
                     @endif

@@ -81,16 +81,6 @@
                 <span>Refresh</span>
             </button>
 
-            <a
-                href="{{ route('admin.events.export', $event) }}"
-                class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-800 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-900"
-            >
-                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
-                </svg>
-                <span>Export Excel</span>
-            </a>
-
             <button
                 type="button"
                 onclick="window.print()"
@@ -185,7 +175,7 @@
                             @php
                                 $user = $attendance->user;
                                 $nama = $user->name ?? 'Anggota #' . $attendance->user_id;
-                                $nimOrEmail = $user->nim_or_nik ?? $user->email ?? '-';
+                                $nimOrEmail = $user->nim ?? $user->nim_nik ?? $user->email ?? '-';
                                 $email = $user->email ?? '';
                                 $timestamp = \Carbon\Carbon::parse($attendance->waktu_hadir ?? $attendance->created_at)->timezone('Asia/Jakarta');
                             @endphp
@@ -234,7 +224,7 @@
                     @php
                         $user = $attendance->user;
                         $nama = $user->name ?? 'Anggota #' . $attendance->user_id;
-                        $nimOrEmail = $user->nim_or_nik ?? $user->email ?? '-';
+                        $nimOrEmail = $user->nim ?? $user->nim_nik ?? $user->email ?? '-';
                         $email = $user->email ?? '';
                         $timestamp = \Carbon\Carbon::parse($attendance->waktu_hadir ?? $attendance->created_at)->timezone('Asia/Jakarta');
                     @endphp
