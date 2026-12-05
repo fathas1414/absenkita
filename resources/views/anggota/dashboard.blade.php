@@ -12,6 +12,8 @@
             @php
                 $sudahHadir = in_array($event->id, $hadirEventIds ?? []);
                 $dibuka = $event->status === 'buka';
+                $selesai = $event->jam_selesai ? $event->tanggal->copy()->setTimeFromTimeString($event->jam_selesai) : null;
+                $terlewat = $selesai && now()->greaterThan($selesai);
             @endphp
 
             <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
@@ -19,7 +21,7 @@
                     <h2 class="text-lg font-semibold leading-snug text-stone-900">{{ $event->nama_kegiatan }}</h2>
                     @if ($sudahHadir)
                         <span class="shrink-0 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800">Sudah hadir</span>
-                    @elseif ($dibuka)
+                    @elseif ($dibuka && ! $terlewat)
                         <span class="shrink-0 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">Absensi dibuka</span>
                     @else
                         <span class="shrink-0 rounded-full bg-stone-100 px-2.5 py-1 text-xs font-semibold text-stone-600">Ditutup</span>
@@ -39,7 +41,7 @@
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                             Kehadiranmu sudah tercatat
                         </div>
-                    @elseif ($dibuka)
+                    @elseif ($dibuka && ! $terlewat)
                         <form method="POST" action="{{ route('attendances.hadir', $event) }}">
                             @csrf
                             <button type="submit"
@@ -49,7 +51,7 @@
                         </form>
                     @else
                         <button type="button" disabled class="w-full cursor-not-allowed rounded-xl bg-stone-100 py-3.5 text-sm font-semibold text-stone-400">
-                            Absensi belum dibuka
+                            {{ $dibuka ? 'Waktu kegiatan sudah berakhir' : 'Absensi belum dibuka' }}
                         </button>
                     @endif
                 </div>
