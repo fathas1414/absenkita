@@ -76,6 +76,7 @@ class EventController extends Controller
             'tanggal'       => ['required', 'date'],
             'jam_mulai'     => ['required', 'date_format:H:i'],
             'jam_selesai'   => ['required', 'date_format:H:i', 'after:jam_mulai'],
+            'status'        => ['sometimes', 'in:buka,tutup'],
         ]);
     }
 }
